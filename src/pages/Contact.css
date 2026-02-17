@@ -1,0 +1,95 @@
+/* Contact page styles */
+.contact-page {
+  /* ensure content sits below fixed navbar */
+  padding-top: calc(var(--navbar-height,72px) + 24px);
+  min-height: calc(100vh - var(--navbar-height,72px));
+  background: linear-gradient(180deg, #061024 0%, #071224 100%);
+  color: #e6eef8;
+  position: relative;
+}
+
+.contact-hero {
+  padding: 48px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.contact-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-hero-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  /* subtle brand gradient to match the logo */
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(59,130,246,0.12));
+  padding: 6px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.32);
+}
+
+.contact-hero h1 {
+  font-size: 32px;
+  margin: 0 0 6px 0;
+  color: #fff;
+}
+
+.contact-grid {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 28px;
+  padding: 0 20px 60px;
+}
+
+.contact-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 12px 40px rgba(2,6,23,0.45);
+}
+
+.contact-card h2 { margin-top: 0; color: var(--brand-blue, #3b82f6); }
+.contact-card p, .contact-card address { color: #cbdff4; }
+
+.contact-form .form label { display: block; margin-bottom: 12px; color: #cbdff4; }
+.form input, .form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(124,58,237,0.08);
+  background: rgba(255,255,255,0.03);
+  color: #fff;
+  margin-top: 6px;
+}
+
+.form-actions { margin-top: 12px; }
+
+.map-cta { max-width: 1200px; margin: 0 auto 80px; padding: 0 20px; }
+.map-placeholder {
+  height: 280px;
+  border-radius: 12px;
+  background: linear-gradient(180deg,#0f2333,#072033);
+  border: 1px solid rgba(255,255,255,0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.6);
+}
+
+/* Contact page specific button color to match brand */
+.contact-page .btn.primary {
+  background: linear-gradient(90deg, var(--brand-indigo, #7c3aed), var(--brand-blue, #3b82f6));
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(59,130,246,0.12);
+}
+
+.contact-card a { color: var(--brand-blue, #3b82f6); }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}

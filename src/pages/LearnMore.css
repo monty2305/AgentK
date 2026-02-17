@@ -1,0 +1,29 @@
+.learn-page {
+  padding-top: calc(var(--navbar-height,72px) + 28px);
+  min-height: calc(100vh - var(--navbar-height,72px));
+  background: linear-gradient(180deg, #021622 0%, #071224 100%);
+  color: #e6eef8;
+  padding-bottom: 60px;
+}
+
+.learn-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.learn-content h1 { color: var(--brand-indigo, #7c3aed); margin-bottom: 12px }
+.learn-content h2 { color: var(--brand-blue, #3b82f6); margin-top: 18px }
+
+.workflow, .benefits {
+  margin: 12px 0 18px 20px;
+  color: #cbdff4;
+}
+
+.workflow li, .benefits li { margin-bottom: 8px; line-height: 1.5 }
+
+.learn-content p { color: #cbdff4; line-height: 1.6 }
+
+@media (max-width: 720px) {
+  .learn-inner { padding: 16px; }
+}

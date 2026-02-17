@@ -1,0 +1,50 @@
+.getstarted {
+  background: linear-gradient(180deg, rgba(10,16,28,0.6), rgba(6,10,20,0.8));
+  color: #e6eef8;
+  padding: 48px 20px;
+}
+
+.getstarted-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.getstarted h2 { color: var(--brand-indigo, #7c3aed); margin-bottom: 8px }
+.gs-lead { color: #cfe7ff; margin-bottom: 20px }
+
+.gs-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.gs-step {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, var(--brand-indigo, #7c3aed), var(--brand-blue, #3b82f6));
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.gs-step h3 { margin: 6px 0 8px 0; color: #f3f8ff }
+.gs-step p { margin: 0; color: #cbdff4 }
+
+.gs-cta { margin-top: 22px }
+.gs-cta .btn.primary { padding: 10px 18px }
+
+@media (max-width: 880px) {
+  .gs-steps { grid-template-columns: 1fr; }
+}

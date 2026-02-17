@@ -1,0 +1,287 @@
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  /* pad so hero sits well below header; value is navbar height + extra spacing */
+  padding-top: calc(var(--navbar-height,72px) + 48px);
+  display: flex;
+  align-items: flex-start; /* align to top so header doesn't overlap content */
+  position: relative;
+  overflow: hidden;
+  /* fallback solid color for a subtle base */
+  background: linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  display: flex;
+  align-items: flex-start; /* top align columns */
+  gap: 48px;
+  z-index: 3; /* sit above background */
+}
+
+/* content column */
+.hero-content {
+  flex: 1 1 58%;
+  color: white;
+  position: relative;
+  /* ensure content is visible even if animations fail */
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* visual column (illustration) */
+.hero-visual {
+  flex: 0 0 40%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* align illustration toward bottom */
+  margin-bottom: 12px;
+  margin-top: 40px; /* push visual further down so it doesn't overlap header */
+  position: relative; /* for overlay positioning */
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  line-height: 1.02;
+}
+
+.hero-title {
+  /* Use Poppins for a crisp, modern heading */
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Ensure the hero title is readable over the animated dark background */
+.hero-title {
+  color: #ffffff;
+  text-shadow: 0 10px 30px rgba(2,6,23,0.6), 0 2px 6px rgba(2,6,23,0.45);
+}
+
+.subheading {
+  font-size: 20px;
+  max-width: 760px;
+  opacity: 0.95;
+  margin-bottom: 18px;
+}
+
+.lead {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.tagline {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 28px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Images shown inside the hero (logo + illustration) */
+.hero-images {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.hero-images img {
+  display: block;
+  max-height: 64px;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.45);
+  background: rgba(255,255,255,0.02);
+}
+
+.btn {
+  padding: 12px 28px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn.primary {
+  background: #111827;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.35);
+}
+
+.btn.primary:hover {
+  transform: translateY(-3px);
+}
+
+.btn.ghost {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.98);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.btn.ghost:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.16);
+}
+
+@media (max-width: 720px) {
+  .hero-content { padding: 48px 20px; }
+  .hero-title { font-size: 32px; }
+  .subheading { font-size: 16px; }
+  .lead { font-size: 15px; }
+  .tagline { font-size: 13px; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .btn { width: 100%; }
+  .hero-images { gap: 12px; margin-top: 18px; }
+  .hero-images img { max-height: 48px; }
+}
+
+/* Animated background elements */
+.hero-bg {
+  position: absolute;
+  inset: 0; /* cover whole hero */
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(800px 400px at 10% 20%, rgba(79,70,229,0.18), transparent 12%),
+              radial-gradient(600px 300px at 90% 80%, rgba(59,130,246,0.14), transparent 12%);
+  mix-blend-mode: screen;
+  animation: overlayShift 12s linear infinite;
+  transform-origin: center;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.78;
+  transform-origin: center;
+}
+
+.blob-1 {
+  width: 520px;
+  height: 520px;
+  left: -10%;
+  top: -12%;
+  background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.95), rgba(59,130,246,0.6));
+  animation: floatSlow 9s ease-in-out infinite alternate,
+             rotateSlow 30s linear infinite;
+}
+
+.blob-2 {
+  width: 420px;
+  height: 420px;
+  right: -8%;
+  top: 10%;
+  background: radial-gradient(circle at 70% 70%, rgba(16,185,129,0.9), rgba(6,95,70,0.55));
+  animation: float 7s ease-in-out infinite alternate,
+             rotateSlow 28s linear infinite reverse;
+}
+
+.blob-3 {
+  width: 360px;
+  height: 360px;
+  left: 5%;
+  bottom: -18%;
+  background: radial-gradient(circle at 40% 60%, rgba(236,72,153,0.9), rgba(234,88,12,0.45));
+  animation: float 11s ease-in-out infinite alternate,
+             rotateSlow 35s linear infinite;
+}
+
+.blob-4 {
+  width: 240px;
+  height: 240px;
+  right: 6%;
+  bottom: -8%;
+  background: radial-gradient(circle at 60% 40%, rgba(59,130,246,0.9), rgba(99,102,241,0.45));
+  animation: floatSlow 8s ease-in-out infinite alternate,
+             rotateSlow 22s linear infinite reverse;
+}
+
+/* Decorative illustration (right side) */
+.hero-visual-overlay {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  bottom: 6%;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(2,6,23,0.42), rgba(2,6,23,0.28));
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(8px);
+  opacity: 0.95;
+}
+
+.hero-illustration {
+  width: 100%;
+  max-width: 320px; /* slightly smaller so it doesn't intrude on the text */
+  opacity: 0.98;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(2,6,23,0.28);
+  transform-origin: center;
+  animation: floatSlow 9s ease-in-out infinite alternate, pulse 10s ease-in-out infinite 2s;
+  pointer-events: none;
+  transform: translateY(var(--parallax, 0px));
+  position: relative;
+  z-index: 2;
+}
+
+/* Subtle pulse so the illustration draws attention */
+@keyframes pulse {
+  0% { filter: saturate(1); }
+  50% { filter: saturate(1.08) drop-shadow(0 6px 14px rgba(79,70,229,0.06)); }
+  100% { filter: saturate(1); }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  from { transform: translateY(0) translateX(0) scale(1); }
+  to { transform: translateY(-28px) translateX(10px) scale(1.03); }
+}
+
+@keyframes floatSlow {
+  from { transform: translateY(0) translateX(0) scale(1); }
+  to { transform: translateY(-48px) translateX(-6px) scale(1.05); }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes overlayShift {
+  0% { transform: translate3d(-6%, -2%, 0) scale(1); }
+  50% { transform: translate3d(6%, 2%, 0) scale(1.02); }
+  100% { transform: translate3d(-6%, -2%, 0) scale(1); }
+}
+
+/* subtle vignette to focus content */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* subtle vignette above the background blobs but below text */
+  background: linear-gradient(180deg, rgba(2,6,23,0.06) 0%, rgba(2,6,23,0.12) 100%);
+  z-index: 2;
+}
